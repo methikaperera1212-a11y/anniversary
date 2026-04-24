@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Unlock My Heart</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #3b0a1a, #120006);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.animations, .fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255,255,255,0.11);
+  padding: 22px;
+  border-radius: 25px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 30px rgba(255, 80, 120, 0.35);
+}
+
+/* IMAGE */
+#memoryImage {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin: 12px 0;
+  filter: blur(12px);
+  opacity: 0.7;
+  transform: scale(1);
+  transition: all 0.9s ease;
+}
+
+/* FADE ELEMENTS */
+#question, input, button {
+  transition: opacity 0.4s ease;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  margin-top: 10px;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 15px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.hidden { display: none; }
+
+.message {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* FLOATING */
+.float {
+  position: absolute;
+  animation: floatUp linear;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-120vh); }
+}
+
+/* FIREWORKS */
+.firework {
+  position: absolute;
+  font-size: 28px;
+  animation: pop 1.2s ease-out forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 1; }
+  70% { transform: scale(2); }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* BEAR */
+.bear {
+  font-size: 70px;
+  animation: bearIn 1.2s ease forwards;
+}
+
+@keyframes bearIn {
+  from { transform: translateY(100px) scale(0.5); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.heartSign {
+  background: #ff4d6d;
+  padding: 12px;
+  border-radius: 15px;
+  margin: 10px 0;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="animations"></div>
+<div class="fireworks"></div>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+
+<div id="start">
+  <h1>For my babi ❤️</h1>
+  <button onclick="start()">Start</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <p id="progress"></p>
+  <img id="memoryImage">
+  <p id="question"></p>
+  <input id="answer">
+  <button onclick="check()">Unlock</button>
+</div>
+
+<div id="final" class="hidden">
+  <div class="bear">🧸</div>
+  <div class="heartSign">Happy Anniversary ❤️</div>
+  <h1>Happy 1st Anniversary, babi ❤️</h1>
+  <p class="message" id="msg"></p>
+</div>
+
+</div>
+
+<script>
+const questions = [
+{question:"Where did we first start talking?",answers:["goethe institute","goethe"]},
+{question:"Who texted first?",answers:["you"]},
+{question:"What do you call me?",answers:["babi"]},
+{question:"What do I call you?",answers:["baby"]},
+{question:"What is our anniversary date?",answers:["25 april","25"]},
+{question:"When did we take our first picture together?",answers:["22 april 2025","22 april"]},
+{question:"What did we do on 30 April last year?",answers:["movie date","first movie"]},
+{question:"What did you receive on 4 June 2025?",answers:["first flower bouquet","flower bouquet","bouquet"]},
+{question:"What movie did we watch on 13 June 2025?",answers:["lilo and stitch"]},
+{question:"What did you get on 18 August?",answers:["necklace"]},
+{question:"What did we do on 8 January 2026?",answers:["boat ride"]},
+{question:"What are we celebrating today?",answers:["first anniversary","anniversary","1st anniversary"]},
+{question:"Who owns my heart?",answers:["you"]}
+];
+
+const finalMessage = `One year ago, something beautiful started between us.
+
+Even though distance is between us, my heart is always close to you.
+
+Every moment with you means everything to me.
+
+Happy 1st anniversary, my babi ❤️
+
+I love you forever.`;
+
+let i = 0;
+
+/* floating hearts */
+setInterval(()=>{
+let e=document.createElement("div");
+let s=["❤️","💖","✨","🌹","🌸"];
+e.innerHTML=s[Math.floor(Math.random()*s.length)];
+e.className="float";
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=Math.random()*18+14+"px";
+e.style.animationDuration=(Math.random()*5+5)+"s";
+document.querySelector(".animations").appendChild(e);
+setTimeout(()=>e.remove(),10000);
+},200);
+
+function start(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("bgMusic").play().catch(()=>{});
+show();
+}
+
+function show(){
+const q=document.getElementById("question");
+const input=document.getElementById("answer");
+const btn=document.querySelector("#quiz button");
+const img=document.getElementById("memoryImage");
+
+document.getElementById("progress").innerText=(i+1)+" / "+questions.length;
+q.innerText=questions[i].question;
+
+img.src="img"+(i+1)+".jpeg";
+img.style.filter="blur(12px)";
+img.style.opacity="0.7";
+img.style.transform="scale(1)";
+
+q.style.opacity="1";
+input.style.opacity="1";
+btn.style.opacity="1";
+}
+
+function check(){
+let ans=document.getElementById("answer").value.toLowerCase();
+
+if(questions[i].answers.includes(ans)){
+reveal();
+i++;
+document.getElementById("answer").value="";
+
+if(i<questions.length){
+setTimeout(show,3000);
+}else{
+setTimeout(end,3500);
+}
+}else alert("Wrong answer 😭");
+}
+
+function reveal(){
+const img=document.getElementById("memoryImage");
+const q=document.getElementById("question");
+const input=document.getElementById("answer");
+const btn=document.querySelector("#quiz button");
+
+q.style.opacity="0";
+input.style.opacity="0";
+btn.style.opacity="0";
+
+img.style.filter="blur(0px)";
+img.style.opacity="1";
+img.style.transform="scale(1.15)";
+}
+
+function end(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+fireworks();
+type();
+}
+
+function type(){
+let j=0;
+let el=document.getElementById("msg");
+function t(){
+if(j<finalMessage.length){
+el.innerHTML+=finalMessage[j];
+j++;
+setTimeout(t,35);
+}}
+t();
+}
+
+function fireworks(){
+setInterval(()=>{
+let f=document.createElement("div");
+let s=["🎆","🎇","✨","💥"];
+f.innerHTML=s[Math.floor(Math.random()*s.length)];
+f.className="firework";
+f.style.left=Math.random()*90+"vw";
+f.style.top=Math.random()*70+"vh";
+document.querySelector(".fireworks").appendChild(f);
+setTimeout(()=>f.remove(),1200);
+},350);
+}
+</script>
+
+</body>
+</html>
